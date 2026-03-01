@@ -1,0 +1,1014 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: iteration-workflow
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/aihubmix:0.0.7@035b3a8d030eb9493e2b4b0ef5c7a7748b1dc27c025cc9083f2306647ef082e2
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: wjdsg/163-smtp-send-mail:0.0.1@53922437a73d6512114f3e915dcad3b7c85b7df687ae2013d96e97e6e3b6fd6a
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: iteration
+      id: 1760961742974-source-1760961755045-target
+      selected: false
+      source: '1760961742974'
+      sourceHandle: source
+      target: '1760961755045'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1760961755045start-source-1760961765723-target
+      selected: false
+      source: 1760961755045start
+      sourceHandle: source
+      target: '1760961765723'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        sourceType: question-classifier
+        targetType: code
+      id: 1760964541311-1-1760965750416-target
+      selected: false
+      source: '1760964541311'
+      sourceHandle: '1'
+      target: '1760965750416'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        sourceType: question-classifier
+        targetType: code
+      id: 1760964541311-2-1760965956843-target
+      selected: false
+      source: '1760964541311'
+      sourceHandle: '2'
+      target: '1760965956843'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        sourceType: question-classifier
+        targetType: code
+      id: 1760964541311-1760965001041-1760965962010-target
+      selected: false
+      source: '1760964541311'
+      sourceHandle: '1760965001041'
+      target: '1760965962010'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        sourceType: code
+        targetType: code
+      id: 1760965750416-source-1760966857047-target
+      selected: false
+      source: '1760965750416'
+      sourceHandle: source
+      target: '1760966857047'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        sourceType: code
+        targetType: code
+      id: 1760965956843-source-1760966857047-target
+      selected: false
+      source: '1760965956843'
+      sourceHandle: source
+      target: '1760966857047'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        sourceType: code
+        targetType: code
+      id: 1760965962010-source-1760966857047-target
+      selected: false
+      source: '1760965962010'
+      sourceHandle: source
+      target: '1760966857047'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: llm
+      id: 1760961755045-source-1760967495534-target
+      selected: false
+      source: '1760961755045'
+      sourceHandle: source
+      target: '1760967495534'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1760965016593-source-1760967957423-target
+      selected: false
+      source: '1760965016593'
+      sourceHandle: source
+      target: '1760967957423'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: tool
+      id: 1760967495534-source-1760965016593-target
+      source: '1760967495534'
+      sourceHandle: source
+      target: '1760965016593'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1760961755045start-source-1761033194800-target
+      source: 1760961755045start
+      sourceHandle: source
+      target: '1761033194800'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1760961765723-source-1761033651466-target
+      source: '1760961765723'
+      sourceHandle: source
+      target: '1761033651466'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1761033194800-source-1761033651466-target
+      source: '1761033194800'
+      sourceHandle: source
+      target: '1761033651466'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        sourceType: variable-aggregator
+        targetType: question-classifier
+      id: 1761033651466-source-1760964541311-target
+      source: '1761033651466'
+      sourceHandle: source
+      target: '1760964541311'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: pics
+          max_length: 10
+          options: []
+          required: true
+          type: file-list
+          variable: pics
+      height: 88
+      id: '1760961742974'
+      position:
+        x: -231.99998985739518
+        y: 473.6243918062892
+      positionAbsolute:
+        x: -231.99998985739518
+        y: 473.6243918062892
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        error_handle_mode: terminated
+        height: 656
+        is_parallel: true
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1760961742974'
+        - pics
+        output_selector:
+        - '1760966857047'
+        - output
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1760961755045start
+        title: 迭代
+        type: iteration
+        width: 1760
+      height: 656
+      id: '1760961755045'
+      position:
+        x: 43.9585864982937
+        y: 770.2622312296935
+      positionAbsolute:
+        x: 43.9585864982937
+        y: 770.2622312296935
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1760
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1760961755045start
+      parentId: '1760961755045'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 67.9585864982937
+        y: 838.2622312296935
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        model:
+          completion_params: {}
+          mode: chat
+          name: Qwen/Qwen2.5-VL-72B-Instruct
+          provider: langgenius/aihubmix/aihubmix
+        prompt_template:
+        - id: 8f893a48-0fd9-4513-9267-dcd9392e6cd6
+          role: system
+          text: '你是一位顶级的财务票据识别专家。请仔细分析我上传的发票图片，对发票上的内容进行完全的识别，并严格按照以下JSON格式提取关键信息。
+
+
+            如果某个字段在图片中无法找到，或无法清晰识别，请将该字段的值设为 "未识别"，否则请你尽量分析字段。严禁编造数据！'
+        - id: 18180eec-c58f-4310-9df2-cada81573898
+          role: user
+          text: 请你完成识别任务。
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              data:
+                description: 每张发票数据
+                items:
+                  additionalProperties: false
+                  properties:
+                    amount:
+                      description: 发票金额（阿拉伯数字，仅数字）
+                      type: string
+                    invoice_number:
+                      description: 发票号码
+                      type: string
+                    issue_date:
+                      description: 开票日期，输出格式为YYYY年MM月DD日
+                      type: string
+                    payer:
+                      description: 付款方全称
+                      type: string
+                    receiver:
+                      description: 收款方全称
+                      type: string
+                  required:
+                  - payer
+                  - receiver
+                  - invoice_number
+                  - issue_date
+                  - amount
+                  type: object
+                type: array
+            required:
+            - data
+            type: object
+        structured_output_enabled: true
+        title: OCR提取
+        type: llm
+        variables: []
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1760961755045'
+            - item
+          enabled: true
+      height: 88
+      id: '1760961765723'
+      parentId: '1760961755045'
+      position:
+        x: 117.34990461552474
+        y: 65
+      positionAbsolute:
+        x: 161.30849111381843
+        y: 835.2622312296935
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        classes:
+        - id: '1'
+          name: 对于任意发票，若某个字段为“未识别”，则分入此类。
+        - id: '2'
+          name: '“你是一个高级审计。你收到了两份报告：一份是OCR报告，一份是视觉分析报告。
+
+            OCR报告: {{#1760961765723.text#}}
+
+            视觉报告: {{#1761033194800.text#}}
+
+            请基于这两份报告进行合规性审批。特别注意：如果视觉报告中提到‘有涂改痕迹’或‘印章模糊’，即使OCR的金额和日期都符合规则，也必须‘转人工’。”
+
+            对于识别完全的发票：付款方为"**大学"、时间在2015年内、审批金额在1600元以内的发票视为合规；付款方为"深圳市购机汇网络有限公司"、时间在2016年6月之内、审批金额在2700元以内的发票视为合规。请你将合规的发票分入此类。'
+        - id: '1760965001041'
+          name: 对于识别完全的发票，并不满足分类2合规要求的发票，分入此类。
+        desc: ''
+        instructions: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-5-mini
+          provider: langgenius/aihubmix/aihubmix
+        query_variable_selector:
+        - '1761033651466'
+        - output
+        selected: false
+        title: 问题分类器
+        topics: []
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 470
+      id: '1760964541311'
+      parentId: '1760961755045'
+      position:
+        x: 689.0278462578127
+        y: 69.16319090445427
+      positionAbsolute:
+        x: 732.9864327561064
+        y: 839.4254221341478
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        desc: ''
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Email username
+            ja_JP: Email username
+            pt_BR: Email username
+            zh_Hans: 邮箱用户名
+          label:
+            en_US: Email username
+            ja_JP: Email username
+            pt_BR: Email username
+            zh_Hans: 邮箱用户名
+          llm_description: Email username
+          max: null
+          min: null
+          name: username_send
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: AUTHORIZE CODE
+            ja_JP: AUTHORIZE CODE
+            pt_BR: CODE DE AUTORIZAÇÃO
+            zh_Hans: 授权码
+          label:
+            en_US: AUTHORIZE CODE
+            ja_JP: AUTHORIZE CODE
+            pt_BR: CODE DE AUTORIZAÇÃO
+            zh_Hans: 授权码
+          llm_description: AUTHORIZE CODE
+          max: null
+          min: null
+          name: authorization_code
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Recipient mailbox, multiple mailboxes separated by commas
+            ja_JP: Recipient mailbox, multiple mailboxes separated by commas
+            pt_BR: Recipiente de correio electrónico, endereços de correio electrónico
+              múltiplos separados por vírgulas
+            zh_Hans: 收件人邮箱，多个邮箱逗号隔开
+          label:
+            en_US: Recipient mailbox, multiple mailboxes separated by commas
+            ja_JP: Recipient mailbox, multiple mailboxes separated by commas
+            pt_BR: Recipiente de correio electrónico, endereços de correio electrónico
+              múltiplos separados por vírgulas
+            zh_Hans: 收件人邮箱，多个邮箱逗号隔开
+          llm_description: Recipient mailbox, multiple mailboxes separated by commas
+          max: null
+          min: null
+          name: username_recv
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: subject
+            ja_JP: subject
+            pt_BR: tema
+            zh_Hans: 主题
+          label:
+            en_US: subject
+            ja_JP: subject
+            pt_BR: tema
+            zh_Hans: 主题
+          llm_description: subject
+          max: null
+          min: null
+          name: subject
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: content
+            ja_JP: content
+            pt_BR: conteúdo
+            zh_Hans: 内容
+          label:
+            en_US: content
+            ja_JP: content
+            pt_BR: conteúdo
+            zh_Hans: 内容
+          llm_description: 内容
+          max: null
+          min: null
+          name: content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          authorization_code: ''
+          content: ''
+          subject: ''
+          username_recv: ''
+          username_send: ''
+        provider_id: wjdsg/163-smtp-send-mail/163-smtp-send-mail
+        provider_name: wjdsg/163-smtp-send-mail/163-smtp-send-mail
+        provider_type: builtin
+        selected: false
+        title: 163SMTP邮件发送
+        tool_configurations: {}
+        tool_description: 163SMTP邮件发送
+        tool_label: 163SMTP邮件发送
+        tool_name: 163-smtp-send-mail
+        tool_node_version: '2'
+        tool_parameters:
+          authorization_code:
+            type: mixed
+            value: HRsxrviSu3GXA4aA
+          content:
+            type: mixed
+            value: '{{#1760967495534.text#}}'
+          subject:
+            type: mixed
+            value: 发票处理
+          username_recv:
+            type: mixed
+            value: xxx
+          username_send:
+            type: mixed
+            value: xxx@163.com
+        type: tool
+      height: 52
+      id: '1760965016593'
+      position:
+        x: 752.7280435814478
+        y: 443.0990797336116
+      positionAbsolute:
+        x: 752.7280435814478
+        y: 443.0990797336116
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        code: "def main(structured_output: dict) -> dict:\n    \"\"\"\n    将输入的结构体数据转换为目标输出格式，并添加\
+          \ \"status\" 字段。\n\n    Args:\n        structured_output: 包含嵌套数据列表的输入字典。\n\
+          \                           期望格式: {\"structured_output\": {\"data\": [{...}]}}\n\
+          \n    Returns:\n        一个包含处理后数据的字典，格式为 {\"output\": {...}}。\n        如果输入数据无效或为空，则返回一个包含错误信息的字典。\n\
+          \    \"\"\"\n    try:\n        # 使用 .get() 方法安全地访问嵌套的键，避免 KeyError\n   \
+          \     data_list = structured_output.get(\"data\")\n\n        # 检查 data_list\
+          \ 是否存在且不为空\n        if data_list:\n            # 提取 \"data\" 列表中的第一个字典\n\
+          \            # 使用 .copy() 是一个好习惯，可以避免修改原始输入字典\n            extracted_data\
+          \ = data_list[0].copy()\n\n            # 添加新的键值对 \"status\": \"转人工\"\n \
+          \           extracted_data[\"status\"] = \"转人工\"\n\n            # 构建最终的输出结构体并返回\n\
+          \            return {\"output\": extracted_data}\n        else:\n      \
+          \      # 如果 \"data\" 列表为空或不存在，返回一个清晰的提示信息\n            return {\"output\"\
+          : {\"error\": \"Input data is missing or empty.\"}}\n\n    except (AttributeError,\
+          \ TypeError) as e:\n        # 捕获其他可能的错误，例如输入不是一个字典\n        return {\"output\"\
+          : {\"error\": f\"Invalid input structure: {e}\"}}\n"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        outputs:
+          output:
+            children: null
+            type: object
+        selected: false
+        title: 分类1代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1760961765723'
+          - structured_output
+          value_type: object
+          variable: structured_output
+      height: 52
+      id: '1760965750416'
+      parentId: '1760961755045'
+      position:
+        x: 1046.8515875325766
+        y: 73.55092120593895
+      positionAbsolute:
+        x: 1090.8101740308703
+        y: 843.8131524356324
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        code: "def main(structured_output: dict) -> dict:\n    \"\"\"\n    将输入的结构体数据转换为目标输出格式，并添加\
+          \ \"status\" 字段。\n\n    Args:\n        structured_output: 包含嵌套数据列表的输入字典。\n\
+          \                           期望格式: {\"structured_output\": {\"data\": [{...}]}}\n\
+          \n    Returns:\n        一个包含处理后数据的字典，格式为 {\"output\": {...}}。\n        如果输入数据无效或为空，则返回一个包含错误信息的字典。\n\
+          \    \"\"\"\n    try:\n        # 使用 .get() 方法安全地访问嵌套的键，避免 KeyError\n   \
+          \     data_list = structured_output.get(\"data\")\n\n        # 检查 data_list\
+          \ 是否存在且不为空\n        if data_list:\n            # 提取 \"data\" 列表中的第一个字典\n\
+          \            # 使用 .copy() 是一个好习惯，可以避免修改原始输入字典\n            extracted_data\
+          \ = data_list[0].copy()\n\n            # 添加新的键值对 \"status\": \"转人工\"\n \
+          \           extracted_data[\"status\"] = \"通过\"\n\n            # 构建最终的输出结构体并返回\n\
+          \            return {\"output\": extracted_data}\n        else:\n      \
+          \      # 如果 \"data\" 列表为空或不存在，返回一个清晰的提示信息\n            return {\"output\"\
+          : {\"error\": \"Input data is missing or empty.\"}}\n\n    except (AttributeError,\
+          \ TypeError) as e:\n        # 捕获其他可能的错误，例如输入不是一个字典\n        return {\"output\"\
+          : {\"error\": f\"Invalid input structure: {e}\"}}\n"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        outputs:
+          output:
+            children: null
+            type: object
+        selected: false
+        title: 分类2代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1760961765723'
+          - structured_output
+          value_type: object
+          variable: structured_output
+      height: 52
+      id: '1760965956843'
+      parentId: '1760961755045'
+      position:
+        x: 1041.0518548668879
+        y: 184.3086540274952
+      positionAbsolute:
+        x: 1085.0104413651816
+        y: 954.5708852571887
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        code: "def main(structured_output: dict) -> dict:\n    \"\"\"\n    将输入的结构体数据转换为目标输出格式，并添加\
+          \ \"status\" 字段。\n\n    Args:\n        structured_output: 包含嵌套数据列表的输入字典。\n\
+          \                           期望格式: {\"structured_output\": {\"data\": [{...}]}}\n\
+          \n    Returns:\n        一个包含处理后数据的字典，格式为 {\"output\": {...}}。\n        如果输入数据无效或为空，则返回一个包含错误信息的字典。\n\
+          \    \"\"\"\n    try:\n        # 使用 .get() 方法安全地访问嵌套的键，避免 KeyError\n   \
+          \     data_list = structured_output.get(\"data\")\n\n        # 检查 data_list\
+          \ 是否存在且不为空\n        if data_list:\n            # 提取 \"data\" 列表中的第一个字典\n\
+          \            # 使用 .copy() 是一个好习惯，可以避免修改原始输入字典\n            extracted_data\
+          \ = data_list[0].copy()\n\n            # 添加新的键值对 \"status\": \"转人工\"\n \
+          \           extracted_data[\"status\"] = \"不通过\"\n\n            # 构建最终的输出结构体并返回\n\
+          \            return {\"output\": extracted_data}\n        else:\n      \
+          \      # 如果 \"data\" 列表为空或不存在，返回一个清晰的提示信息\n            return {\"output\"\
+          : {\"error\": \"Input data is missing or empty.\"}}\n\n    except (AttributeError,\
+          \ TypeError) as e:\n        # 捕获其他可能的错误，例如输入不是一个字典\n        return {\"output\"\
+          : {\"error\": f\"Invalid input structure: {e}\"}}\n"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        outputs:
+          output:
+            children: null
+            type: object
+        selected: false
+        title: 分类3代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1760961765723'
+          - structured_output
+          value_type: object
+          variable: structured_output
+      height: 52
+      id: '1760965962010'
+      parentId: '1760961755045'
+      position:
+        x: 1047.0147784370308
+        y: 320.12677103777673
+      positionAbsolute:
+        x: 1090.9733649353245
+        y: 1090.3890022674702
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        code: "import json\ndef main(output1: dict, output2: dict, output3: dict)\
+          \ -> dict:\n    def to_json_string(obj):\n        return json.dumps(obj,\
+          \ ensure_ascii=False)\n    if (output1):\n        return {\n           \
+          \ \"output\": to_json_string(output1)\n        }\n    if (output2):\n  \
+          \      return {\n            \"output\": to_json_string(output2)\n     \
+          \   }\n    if (output3):\n        return {\n            \"output\": to_json_string(output3)\n\
+          \        }"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        outputs:
+          output:
+            children: null
+            type: string
+        selected: false
+        title: 结果汇总
+        type: code
+        variables:
+        - value_selector:
+          - '1760965750416'
+          - output
+          value_type: object
+          variable: output1
+        - value_selector:
+          - '1760965956843'
+          - output
+          value_type: object
+          variable: output2
+        - value_selector:
+          - '1760965962010'
+          - output
+          value_type: object
+          variable: output3
+      height: 52
+      id: '1760966857047'
+      parentId: '1760961755045'
+      position:
+        x: 1465.6697716622216
+        y: 166.9265955383279
+      positionAbsolute:
+        x: 1509.6283581605153
+        y: 937.1888267680214
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1760961755045'
+          - output
+        desc: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-5
+          provider: langgenius/aihubmix/aihubmix
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - edition_type: basic
+          id: 9c5c53a2-5064-4482-bd7c-033ee654761d
+          role: system
+          text: "请您根据发票迭代处理的output {{#1760961755045.output#}}的内容，进行发票汇总和统计分析：\n发票汇总：\n\
+            基于发票信息， 提取出交易主体（买方和买方）间的交易关系，并按照金额、交易频度等信息将交易主体按照买方和卖方分类表述（例如大客户、客户、一般客户；或者重要供应商、供应商、一般供应商）。\n\
+            统计分析：\n1.  统计一共处理了几张发票，一定要保证正确性！\n2.  统计通过、不通过、转人工的三种审批状态类型，并列出对应的文件名。\n\
+            3.  针对通过的信息，统计一个汇总的买卖双方的金额信息，提取三元组，即买方-卖方-金额。\n4.  统计审批状态比例、供应商交易统计、当前交易量最大的Top\
+            \ K个交易方三个数据。\n5. 整个分析过程注意可能的错误情况，比如OCR识别出错，比如名字识别错了一两个字，之类的，请还要综合考虑纳税人识别号等信息，一定要综合考虑，综合考量。\n\
+            尽可能保留足够多的信息\n\n---\n【输出规范】\n请你严格按照以下Markdown格式和标题层级，输出所有分析结果。\n确保包含所有6个任务的信息，并使用标题将它们清晰地组织起来。\n\
+            \n# 综合发票分析报告\n\n## 一、 核心摘要\n\n- **处理发票总数**: [此处填写任务2的数字]\n- **审批状态比例**\
+            \ (任务5):\n  - 通过: [XX.X]%\n  - 不通过: [XX.X]%\n  - 转人工: [XX.X]%\n- **Top\
+            \ 3 交易方** (任务5):\n  1. [交易方A] (￥[金额])\n  2. [交易方B] (￥[金额])\n  3. [交易方C]\
+            \ (￥[金额])\n\n## 二、 交易主体关系分析 (任务1)\n\n### 客户 (买方)\n- **[公司A] (大客户)**\n\
+            \  - **总交易金额**: ￥[金额]\n  - **交易频次**: [次数]\n- **[公司B] (一般客户)**\n  - ...\n\
+            \n### 供应商 (卖方)\n- **[公司C] (重要供应商)**\n  - **总交易金额**: ￥[金额]\n  - **交易频次**:\
+            \ [次数]\n- **[公司D] (供应商)**\n  - ...\n\n## 三、 按审批状态分类的发票 (任务3)\n\n### 通过\n\
+            - `file1.pdf`\n- `file2.png`\n\n### 不通过\n- `file3.jpg`\n\n### 转人工\n- `file4.pdf`\n\
+            \n## 四、 已通过交易详情 (任务4)\n\n| 买方 | 卖方 | 金额 |\n| :--- | :--- | :--- |\n| 公司A\
+            \ | 公司C | ￥[金额] |\n| 公司B | 公司D | ￥[金额] |\n| ... | ... | ... |\n\n## 五、\
+            \ 供应商交易专项统计 (任务5)\n\n- **总供应商数量**: [数字]\n- **平均交易金额**: ￥[金额]\n- **[其他您需要的统计维度]**\n\
+            \n## 六、 处理备注与潜在问题 (任务6)\n\n- **OCR识别问题**: `file4.pdf` 金额字段模糊，已转人工。\n-\
+            \ **综合考量**: ..."
+        selected: false
+        title: 统计汇总
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1760967495534'
+      position:
+        x: 352.67096449630367
+        y: 558.015925537409
+      positionAbsolute:
+        x: 352.67096449630367
+        y: 558.015925537409
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        desc: ''
+        outputs: []
+        selected: false
+        title: 结束
+        type: end
+      height: 52
+      id: '1760967957423'
+      position:
+        x: 1192.9304288310266
+        y: 426.88867888199974
+      positionAbsolute:
+        x: 1192.9304288310266
+        y: 426.88867888199974
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: Qwen/Qwen2.5-VL-32B-Instruct
+          provider: langgenius/aihubmix/aihubmix
+        prompt_template:
+        - id: 58bd459a-4bc0-4704-9a71-65742b5398e2
+          role: system
+          text: 任务：视觉分析 仔细观察图片，判断发票是否有涂改痕迹、印章是否模糊、纸张是否褶皱或有污渍、是否像是手机翻拍？
+        selected: false
+        title: 视觉审批
+        type: llm
+        variables: []
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1760961755045'
+            - item
+          enabled: true
+      height: 88
+      id: '1761033194800'
+      parentId: '1760961755045'
+      position:
+        x: 110.97357055754458
+        y: 196.18962414922385
+      positionAbsolute:
+        x: 154.93215705583827
+        y: 966.4518553789173
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760961755045'
+        output_type: string
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1760961765723'
+          - text
+        - - '1761033194800'
+          - text
+      height: 134
+      id: '1761033651466'
+      parentId: '1760961755045'
+      position:
+        x: 410.2480622036471
+        y: 128.835593868297
+      positionAbsolute:
+        x: 454.2066487019408
+        y: 899.0978250979905
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+      zIndex: 1002
+    viewport:
+      x: -110.8983626470748
+      y: 92.27540836880206
+      zoom: 0.42444114987754444

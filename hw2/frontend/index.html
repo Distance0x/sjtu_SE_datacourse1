@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>frontend</title>
+    <script>
+      // 定义 AFRAME 为空对象，避免 3D/VR 依赖报错（我们只使用 2D 版本）
+      if (typeof window !== 'undefined') {
+        window.AFRAME = window.AFRAME || {};
+      }
+      if (typeof global !== 'undefined') {
+        global.AFRAME = global.AFRAME || {};
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
